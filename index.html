@@ -57,7 +57,7 @@
         min-height: 392px;
         overflow: hidden;
         border-radius: 8px;
-        background: linear-gradient(180deg, #274e68 0%, #4b8d9c 44%, #6ca764 44% 100%);
+        background: #214a5d;
         box-shadow: var(--shadow);
       }
 
@@ -65,16 +65,22 @@
         position: absolute;
         inset: 0;
         content: "";
-        background-image:
-          linear-gradient(rgba(255,255,255,0.16) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px);
-        background-size: 44px 44px;
-        opacity: 0.44;
+        background: linear-gradient(90deg, rgba(22,45,54,0.82) 0%, rgba(22,45,54,0.58) 43%, rgba(22,45,54,0.1) 70%);
+        z-index: 1;
+      }
+
+      .hero-scene {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 62% 50%;
       }
 
       .hero-copy {
         position: relative;
-        z-index: 2;
+        z-index: 3;
         max-width: 620px;
         padding: 42px;
         color: #fffdf4;
@@ -106,108 +112,57 @@
         line-height: 1.75;
       }
 
-      .hero-art {
+      .hero-copy .primary {
+        box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+      }
+
+      .mission-peek {
         position: absolute;
-        right: 30px;
-        bottom: 18px;
-        z-index: 1;
-        width: min(48%, 500px);
-        height: 292px;
+        left: auto;
+        right: 42px;
+        bottom: 24px;
+        z-index: 3;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        width: min(720px, calc(100% - 84px));
         pointer-events: none;
       }
 
-      .coast {
-        position: absolute;
-        left: 16px;
-        right: 16px;
-        bottom: 0;
-        height: 92px;
-        border-radius: 52% 48% 0 0;
-        background: #d7b879;
-        box-shadow: inset 0 -14px rgba(0,0,0,0.12);
+      .mission-token {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        align-items: center;
+        gap: 8px;
+        min-height: 58px;
+        padding: 8px;
+        border: 1px solid rgba(255,255,255,0.44);
+        border-radius: 8px;
+        background: rgba(255,248,232,0.9);
+        box-shadow: 0 10px 22px rgba(0,0,0,0.18);
+        font-weight: 900;
       }
 
-      .water {
-        position: absolute;
-        left: -24px;
-        right: -24px;
-        bottom: 0;
-        height: 58px;
-        border-radius: 50% 50% 0 0;
-        background:
-          repeating-linear-gradient(168deg, rgba(255,255,255,0.2) 0 12px, transparent 12px 40px),
-          var(--sea);
-      }
-
-      .giant {
-        position: absolute;
-        left: 90px;
-        bottom: 54px;
-        width: 210px;
-        height: 190px;
-        border-radius: 48% 48% 42% 42%;
-        background: #d6a37c;
-        transform: rotate(-5deg);
-        box-shadow: inset -18px -18px rgba(0,0,0,0.09), 0 14px 24px rgba(0,0,0,0.15);
-      }
-
-      .giant::before {
-        position: absolute;
-        left: 18px;
-        top: -38px;
-        width: 174px;
-        height: 62px;
-        border-radius: 50%;
-        content: "";
-        background: #4a342b;
-        box-shadow: 8px 12px 0 #4a342b, -12px 18px 0 #4a342b;
-      }
-
-      .giant::after {
-        position: absolute;
-        right: -72px;
-        bottom: 22px;
-        width: 108px;
-        height: 34px;
-        border-radius: 999px;
-        content: "";
-        background: #d6a37c;
-        box-shadow: inset -12px -8px rgba(0,0,0,0.08);
-      }
-
-      .finger {
-        position: absolute;
-        right: -98px;
-        bottom: 24px;
-        width: 46px;
-        height: 28px;
-        border-radius: 999px;
-        background: #d6a37c;
-      }
-
-      .tiny {
-        position: absolute;
-        width: 18px;
+      .mission-token span:first-child {
+        display: grid;
+        place-items: center;
+        width: 42px;
         height: 42px;
-        border-radius: 10px 10px 5px 5px;
+        border-radius: 8px;
+        color: #fff;
         background: var(--blue);
-        box-shadow: 0 6px 0 rgba(0,0,0,0.14);
       }
 
-      .tiny.a { left: 42px; bottom: 70px; background: var(--red); }
-      .tiny.b { left: 330px; bottom: 66px; background: var(--gold); }
-      .tiny.c { left: 370px; bottom: 82px; background: var(--purple); }
-
-      .barrel {
-        position: absolute;
-        right: 52px;
-        bottom: 46px;
-        width: 48px;
-        height: 58px;
-        border-radius: 12px;
-        background: #8a5a38;
-        box-shadow: inset -8px -8px rgba(0,0,0,0.14);
+      .mission-token small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.76rem;
+        font-weight: 900;
       }
+
+      .mission-token:nth-child(2) span:first-child { background: var(--red); }
+      .mission-token:nth-child(3) span:first-child { background: var(--green); }
+      .mission-token:nth-child(4) span:first-child { background: var(--purple); }
 
       .layout {
         display: grid;
@@ -414,10 +369,18 @@
       @media (max-width: 900px) {
         .shell { width: min(100% - 18px, 680px); padding-top: 10px; }
         .hero { min-height: 550px; }
+        .hero::before { background: linear-gradient(180deg, rgba(22,45,54,0.82) 0%, rgba(22,45,54,0.5) 50%, rgba(22,45,54,0.18) 100%); }
+        .hero-scene { object-position: 58% 52%; }
         .hero-copy { padding: 30px 24px; }
         h1 { max-width: 330px; font-size: 2.55rem; line-height: 1.1; }
         .hero-copy p { max-width: 330px; }
-        .hero-art { left: 8px; right: 8px; bottom: 16px; width: auto; height: 250px; }
+        .mission-peek {
+          left: 14px;
+          right: 14px;
+          bottom: 14px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          width: auto;
+        }
         .layout { grid-template-columns: 1fr; }
         .panel { min-height: auto; padding: 18px; }
         .panel-head { display: grid; }
@@ -426,31 +389,97 @@
 
       @media (max-width: 560px) {
         h1 { max-width: 285px; font-size: 2.18rem; }
+        .hero { min-height: 610px; }
+        .hero-copy { padding: 24px 18px; }
         .score { grid-template-columns: repeat(3, minmax(0, 1fr)); }
         .choice-grid, .chip-grid { grid-template-columns: 1fr; }
-        .giant { left: 70px; width: 190px; }
-        .tiny.c { display: none; }
+        .mission-peek {
+          grid-template-columns: 1fr;
+          gap: 7px;
+        }
+        .mission-token {
+          min-height: 48px;
+          grid-template-columns: 36px 1fr;
+          padding: 6px;
+        }
+        .mission-token span:first-child {
+          width: 36px;
+          height: 36px;
+        }
       }
     </style>
   </head>
   <body>
     <div class="shell">
       <section class="hero" aria-labelledby="gameTitle">
+        <svg class="hero-scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="海邊日出時，小人國居民發現像山一樣巨大的巨人。">
+          <defs>
+            <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+              <stop stop-color="#ffd38b"/>
+              <stop offset=".38" stop-color="#86c9d8"/>
+              <stop offset="1" stop-color="#2b8ca0"/>
+            </linearGradient>
+            <linearGradient id="sand" x1="0" x2="1">
+              <stop stop-color="#f0c985"/>
+              <stop offset="1" stop-color="#d89f67"/>
+            </linearGradient>
+            <filter id="softShadow">
+              <feDropShadow dx="0" dy="16" stdDeviation="12" flood-color="#173844" flood-opacity=".25"/>
+            </filter>
+          </defs>
+          <rect width="1200" height="520" fill="url(#sky)"/>
+          <circle cx="855" cy="118" r="72" fill="#ffd96f" opacity=".95"/>
+          <path d="M0 272 C150 238 250 320 410 292 C570 260 685 246 840 282 C1015 322 1100 265 1200 292 L1200 520 L0 520 Z" fill="#1d7f92" opacity=".9"/>
+          <path d="M0 324 C210 278 390 358 610 318 C830 282 995 326 1200 302 L1200 520 L0 520 Z" fill="#36a7b8"/>
+          <path d="M0 392 C172 360 300 418 450 390 C620 358 780 392 930 372 C1048 356 1125 344 1200 356 L1200 520 L0 520 Z" fill="url(#sand)"/>
+          <g opacity=".55" stroke="#fff8d8" stroke-width="5" fill="none">
+            <path d="M650 306 C720 286 808 304 880 288"/>
+            <path d="M760 342 C850 318 955 350 1040 328"/>
+            <path d="M520 374 C610 354 708 380 792 362"/>
+          </g>
+          <g filter="url(#softShadow)" transform="translate(540 262)">
+            <ellipse cx="300" cy="134" rx="280" ry="72" fill="#d79a71"/>
+            <ellipse cx="132" cy="82" rx="78" ry="56" fill="#d9a07a"/>
+            <path d="M76 78 C48 46 50 24 86 16 C116 8 160 30 176 61" fill="#5f4638"/>
+            <path d="M100 46 C82 30 86 17 111 18 C143 19 166 37 169 62" fill="#4c382e"/>
+            <path d="M180 95 C286 40 426 52 514 120 C442 166 274 170 180 95 Z" fill="#dfaa82"/>
+            <path d="M420 152 C502 142 578 160 622 202 C550 214 472 200 420 152 Z" fill="#c98762"/>
+            <ellipse cx="520" cy="140" rx="40" ry="22" fill="#e8b18a"/>
+            <circle cx="116" cy="76" r="5" fill="#32251f"/>
+            <path d="M118 98 C138 110 156 108 172 96" stroke="#7a4e3b" stroke-width="6" fill="none" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(120 332)">
+            <rect x="0" y="58" width="48" height="62" rx="8" fill="#9a6439"/>
+            <path d="M0 76 H48 M0 102 H48" stroke="#5d3c2c" stroke-width="5"/>
+            <circle cx="82" cy="82" r="19" fill="#9a6439"/>
+            <path d="M64 82 h36" stroke="#5d3c2c" stroke-width="5"/>
+            <circle cx="150" cy="70" r="13" fill="#f6c27a"/>
+            <path d="M150 83 v52 M132 103 h36 M140 135 h20" stroke="#24505b" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="218" cy="82" r="11" fill="#f6c27a"/>
+            <path d="M218 93 v44 M202 112 h32 M209 137 h18" stroke="#6c4b8f" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="290" cy="64" r="14" fill="#f6c27a"/>
+            <path d="M290 78 v58 M270 100 h40 M280 136 h22" stroke="#246f52" stroke-width="7" stroke-linecap="round"/>
+            <path d="M320 86 l60 -28" stroke="#7d5638" stroke-width="8" stroke-linecap="round"/>
+            <path d="M380 58 l18 42 l-42 -18 z" fill="#d8d0bd"/>
+          </g>
+          <g transform="translate(980 245)">
+            <path d="M0 0 l34 78 l-68 0 z" fill="#704c34"/>
+            <rect x="-28" y="78" width="56" height="88" fill="#8a6042"/>
+            <path d="M-64 166 h128 l-22 40 h-84 z" fill="#3e7352"/>
+            <circle cx="0" cy="-18" r="26" fill="#f2c67f"/>
+          </g>
+        </svg>
         <div class="hero-copy">
           <p class="kicker">國小二下國語第十二課延伸</p>
           <h1 id="gameTitle">小人國的奇幻冒險</h1>
           <p>海邊出現一座巨人山！成為小人國勇士，破解八個語文試煉，向國王報告真相。</p>
           <button id="startBtn" class="primary gold" type="button">開始冒險</button>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <span class="coast"></span>
-          <span class="water"></span>
-          <span class="giant"></span>
-          <span class="finger"></span>
-          <span class="tiny a"></span>
-          <span class="tiny b"></span>
-          <span class="tiny c"></span>
-          <span class="barrel"></span>
+        <div class="mission-peek" aria-hidden="true">
+          <div class="mission-token"><span>岸</span><div>登陸海岸<small>細節快問快答</small></div></div>
+          <div class="mission-token"><span>喻</span><div>巨人解碼<small>譬喻句連連看</small></div></div>
+          <div class="mission-token"><span>桶</span><div>餵食任務<small>數字線索挑戰</small></div></div>
+          <div class="mission-token"><span>音</span><div>魔法讀音<small>多音字辨識</small></div></div>
         </div>
       </section>
 
