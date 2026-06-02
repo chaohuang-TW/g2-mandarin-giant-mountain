@@ -1,0 +1,876 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>小人國的奇幻冒險</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #263238;
+        --muted: #64727a;
+        --paper: #fff8e8;
+        --panel: #ffffff;
+        --line: #d8e2de;
+        --sea: #328da2;
+        --grass: #5b9c62;
+        --gold: #efbd55;
+        --blue: #3d78a7;
+        --green: #4f8b59;
+        --red: #c95d55;
+        --purple: #7460aa;
+        --stone: #8fa2a7;
+        --shadow: 0 18px 42px rgba(38, 50, 56, 0.16);
+      }
+
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--ink);
+        font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+        background: linear-gradient(180deg, #e6f4f2 0%, #fff7df 54%, #eee7dc 100%);
+      }
+
+      button, input, textarea, select { font: inherit; }
+
+      button {
+        min-height: 44px;
+        border: 0;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 900;
+      }
+
+      button:disabled { cursor: not-allowed; opacity: 0.45; }
+
+      .shell {
+        width: min(1180px, calc(100% - 28px));
+        margin: 0 auto;
+        padding: 22px 0 18px;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 392px;
+        overflow: hidden;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #274e68 0%, #4b8d9c 44%, #6ca764 44% 100%);
+        box-shadow: var(--shadow);
+      }
+
+      .hero::before {
+        position: absolute;
+        inset: 0;
+        content: "";
+        background-image:
+          linear-gradient(rgba(255,255,255,0.16) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255,255,255,0.12) 1px, transparent 1px);
+        background-size: 44px 44px;
+        opacity: 0.44;
+      }
+
+      .hero-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 620px;
+        padding: 42px;
+        color: #fffdf4;
+      }
+
+      .kicker, .mini {
+        margin: 0 0 8px;
+        color: var(--blue);
+        font-size: 0.88rem;
+        font-weight: 900;
+      }
+
+      .hero .kicker { color: #ffe08a; }
+
+      h1, h2, h3, p { margin-top: 0; }
+
+      h1 {
+        max-width: 590px;
+        margin-bottom: 12px;
+        font-size: 4.35rem;
+        line-height: 1.02;
+        letter-spacing: 0;
+      }
+
+      .hero-copy p {
+        max-width: 500px;
+        font-size: 1.08rem;
+        font-weight: 800;
+        line-height: 1.75;
+      }
+
+      .hero-art {
+        position: absolute;
+        right: 30px;
+        bottom: 18px;
+        z-index: 1;
+        width: min(48%, 500px);
+        height: 292px;
+        pointer-events: none;
+      }
+
+      .coast {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 0;
+        height: 92px;
+        border-radius: 52% 48% 0 0;
+        background: #d7b879;
+        box-shadow: inset 0 -14px rgba(0,0,0,0.12);
+      }
+
+      .water {
+        position: absolute;
+        left: -24px;
+        right: -24px;
+        bottom: 0;
+        height: 58px;
+        border-radius: 50% 50% 0 0;
+        background:
+          repeating-linear-gradient(168deg, rgba(255,255,255,0.2) 0 12px, transparent 12px 40px),
+          var(--sea);
+      }
+
+      .giant {
+        position: absolute;
+        left: 90px;
+        bottom: 54px;
+        width: 210px;
+        height: 190px;
+        border-radius: 48% 48% 42% 42%;
+        background: #d6a37c;
+        transform: rotate(-5deg);
+        box-shadow: inset -18px -18px rgba(0,0,0,0.09), 0 14px 24px rgba(0,0,0,0.15);
+      }
+
+      .giant::before {
+        position: absolute;
+        left: 18px;
+        top: -38px;
+        width: 174px;
+        height: 62px;
+        border-radius: 50%;
+        content: "";
+        background: #4a342b;
+        box-shadow: 8px 12px 0 #4a342b, -12px 18px 0 #4a342b;
+      }
+
+      .giant::after {
+        position: absolute;
+        right: -72px;
+        bottom: 22px;
+        width: 108px;
+        height: 34px;
+        border-radius: 999px;
+        content: "";
+        background: #d6a37c;
+        box-shadow: inset -12px -8px rgba(0,0,0,0.08);
+      }
+
+      .finger {
+        position: absolute;
+        right: -98px;
+        bottom: 24px;
+        width: 46px;
+        height: 28px;
+        border-radius: 999px;
+        background: #d6a37c;
+      }
+
+      .tiny {
+        position: absolute;
+        width: 18px;
+        height: 42px;
+        border-radius: 10px 10px 5px 5px;
+        background: var(--blue);
+        box-shadow: 0 6px 0 rgba(0,0,0,0.14);
+      }
+
+      .tiny.a { left: 42px; bottom: 70px; background: var(--red); }
+      .tiny.b { left: 330px; bottom: 66px; background: var(--gold); }
+      .tiny.c { left: 370px; bottom: 82px; background: var(--purple); }
+
+      .barrel {
+        position: absolute;
+        right: 52px;
+        bottom: 46px;
+        width: 48px;
+        height: 58px;
+        border-radius: 12px;
+        background: #8a5a38;
+        box-shadow: inset -8px -8px rgba(0,0,0,0.14);
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: 310px minmax(0, 1fr);
+        gap: 16px;
+        margin-top: 16px;
+      }
+
+      .map, .panel {
+        border: 2px solid rgba(38,50,56,0.08);
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+      }
+
+      .map { padding: 18px; }
+      .map h2 { margin-bottom: 6px; font-size: 1.35rem; }
+      .map p { color: var(--muted); font-weight: 800; line-height: 1.55; }
+
+      .trail {
+        display: grid;
+        gap: 9px;
+        margin-top: 16px;
+      }
+
+      .stage-tab {
+        display: grid;
+        grid-template-columns: 38px 1fr auto;
+        align-items: center;
+        gap: 10px;
+        min-height: 56px;
+        padding: 8px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+        color: var(--ink);
+        text-align: left;
+      }
+
+      .stage-tab.is-active { border-color: var(--blue); background: #e8f4fa; }
+      .stage-tab.is-done { border-color: rgba(79,139,89,0.45); background: #edf7ef; }
+
+      .badge-icon {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 8px;
+        color: #fff;
+        background: var(--blue);
+        font-weight: 900;
+      }
+
+      .stage-tab small { display: block; color: var(--muted); font-weight: 800; }
+      .checkmark { color: var(--green); font-weight: 900; }
+
+      .panel {
+        min-height: 620px;
+        padding: 24px;
+      }
+
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 16px;
+      }
+
+      .panel-head h2 { margin-bottom: 4px; font-size: 1.75rem; }
+
+      .score {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(74px, 1fr));
+        gap: 8px;
+      }
+
+      .score-card {
+        min-height: 66px;
+        padding: 8px;
+        border-radius: 8px;
+        background: #f3f0e7;
+        text-align: center;
+      }
+
+      .score-card strong { display: block; font-size: 1.42rem; line-height: 1.1; }
+      .score-card span { color: var(--muted); font-size: 0.82rem; font-weight: 900; }
+
+      .prompt {
+        min-height: 94px;
+        padding: 16px;
+        border: 2px dashed #c8d9df;
+        border-radius: 8px;
+        background: #f8fbfb;
+      }
+
+      .prompt p { margin-bottom: 0; color: var(--muted); font-weight: 800; line-height: 1.7; }
+
+      .work {
+        display: grid;
+        gap: 12px;
+        margin-top: 16px;
+      }
+
+      .match-list { display: grid; gap: 10px; }
+
+      .match-row, .card, .chip {
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        background: var(--paper);
+      }
+
+      .match-row {
+        display: grid;
+        grid-template-columns: 1fr minmax(150px, 260px);
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+      }
+
+      select, input, textarea {
+        width: 100%;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      select, input { min-height: 40px; padding: 0 10px; }
+      textarea { min-height: 126px; padding: 10px; resize: vertical; line-height: 1.65; }
+
+      .choice-grid, .chip-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 10px;
+      }
+
+      .choice, .chip {
+        min-height: 54px;
+        padding: 10px 12px;
+        color: var(--ink);
+        background: #fffdf7;
+        text-align: left;
+      }
+
+      .choice[aria-pressed="true"], .chip.selected {
+        border-color: var(--blue);
+        background: #e8f4fa;
+      }
+
+      .keyword-group {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        background: #f8fbfb;
+      }
+
+      .keyword-text {
+        padding: 12px;
+        border-radius: 8px;
+        background: #fffdf7;
+        font-weight: 900;
+        line-height: 1.7;
+      }
+
+      .feedback {
+        min-height: 56px;
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: #f4f0e8;
+        color: var(--muted);
+        font-weight: 800;
+        line-height: 1.6;
+      }
+
+      .feedback.good { color: #2c6d45; background: #e8f4ea; }
+      .feedback.try { color: #8a5137; background: #fff0e8; }
+
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+
+      .primary { padding: 0 18px; color: #fff; background: var(--green); }
+      .secondary { padding: 0 18px; color: var(--ink); background: #e8eef0; }
+      .gold { color: #3a2c16; background: var(--gold); }
+
+      .site-credit {
+        margin: 14px 0 0;
+        color: rgba(38,50,56,0.72);
+        font-size: 0.86rem;
+        font-weight: 800;
+        line-height: 1.55;
+        letter-spacing: 0;
+        text-align: center;
+      }
+
+      .site-credit p { margin: 4px 0; }
+
+      @media (max-width: 900px) {
+        .shell { width: min(100% - 18px, 680px); padding-top: 10px; }
+        .hero { min-height: 550px; }
+        .hero-copy { padding: 30px 24px; }
+        h1 { max-width: 330px; font-size: 2.55rem; line-height: 1.1; }
+        .hero-copy p { max-width: 330px; }
+        .hero-art { left: 8px; right: 8px; bottom: 16px; width: auto; height: 250px; }
+        .layout { grid-template-columns: 1fr; }
+        .panel { min-height: auto; padding: 18px; }
+        .panel-head { display: grid; }
+        .match-row { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 560px) {
+        h1 { max-width: 285px; font-size: 2.18rem; }
+        .score { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .choice-grid, .chip-grid { grid-template-columns: 1fr; }
+        .giant { left: 70px; width: 190px; }
+        .tiny.c { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <section class="hero" aria-labelledby="gameTitle">
+        <div class="hero-copy">
+          <p class="kicker">國小二下國語第十二課延伸</p>
+          <h1 id="gameTitle">小人國的奇幻冒險</h1>
+          <p>海邊出現一座巨人山！成為小人國勇士，破解八個語文試煉，向國王報告真相。</p>
+          <button id="startBtn" class="primary gold" type="button">開始冒險</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="coast"></span>
+          <span class="water"></span>
+          <span class="giant"></span>
+          <span class="finger"></span>
+          <span class="tiny a"></span>
+          <span class="tiny b"></span>
+          <span class="tiny c"></span>
+          <span class="barrel"></span>
+        </div>
+      </section>
+
+      <section id="gameArea" class="layout" hidden>
+        <aside class="map" aria-label="小人國任務地圖">
+          <h2>小人國總部</h2>
+          <p>完成八個任務，解開巨人山的祕密。</p>
+          <div id="trail" class="trail"></div>
+        </aside>
+
+        <main class="panel">
+          <div class="panel-head">
+            <div>
+              <p id="levelKicker" class="mini">關卡</p>
+              <h2 id="levelTitle"></h2>
+            </div>
+            <div class="score" aria-label="遊戲狀態">
+              <div class="score-card"><strong id="scoreText">0</strong><span>勇氣</span></div>
+              <div class="score-card"><strong id="doneText">0/8</strong><span>徽章</span></div>
+              <div class="score-card"><strong id="reportText">0</strong><span>報告</span></div>
+            </div>
+          </div>
+
+          <section class="prompt">
+            <h3 id="promptTitle"></h3>
+            <p id="promptText"></p>
+          </section>
+
+          <section id="work" class="work"></section>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+
+          <div class="actions">
+            <button id="hintBtn" class="secondary" type="button">提示</button>
+            <button id="checkBtn" class="secondary" type="button">檢查答案</button>
+            <button id="nextBtn" class="primary" type="button" disabled>下一關</button>
+          </div>
+        </main>
+      </section>
+
+      <section id="finishPanel" class="panel" hidden>
+        <p class="mini">冒險完成</p>
+        <h2>巨人山的祕密解開了</h2>
+        <p id="finishText"></p>
+        <div class="actions">
+          <button id="restartBtn" class="primary" type="button">再玩一次</button>
+        </div>
+      </section>
+
+      <footer class="site-credit">
+        <p>練習內容依據：國小二年級下學期康軒版國語第十二課〈巨人山〉</p>
+        <p>Interactive design by chaohuang-TW</p>
+        <p>非官方學習練習頁面</p>
+      </footer>
+    </div>
+
+    <script>
+      const levels = [
+        {
+          id: "coast",
+          icon: "岸",
+          title: "登陸海岸",
+          kicker: "關卡一｜課文細節快問快答",
+          promptTitle: "回答巨人山現場問題",
+          promptText: "小人國衛兵要確認你是否在現場。答對三題才能通行。",
+          hint: "巨人固定在海邊；大家又渴又累；作者身高只和巨人的小指一樣長。",
+          type: "quiz",
+          rows: [
+            { question: "大家把巨人固定在哪裡？", answer: "海邊", options: ["海邊", "森林", "城堡"] },
+            { question: "發現巨人時，大家為什麼說不出話？", answer: "又渴又累", options: ["又渴又累", "正在睡覺", "忙著畫畫"] },
+            { question: "作者身高只和巨人的哪裡一樣長？", answer: "小指", options: ["小指", "頭髮", "手臂"] }
+          ]
+        },
+        {
+          id: "body",
+          icon: "喻",
+          title: "巨人身體解碼",
+          kicker: "關卡二｜譬喻句連連看",
+          promptTitle: "配對巨人的外貌譬喻",
+          promptText: "把巨人身體部位和課文中的形容事物配對，向國王報告。",
+          hint: "頭髮像樹根，手臂像城牆，呼吸像狂風。",
+          type: "match",
+          rows: [
+            { left: "他的頭髮", answer: "如千年的樹根", options: ["如千年的樹根", "像高大的城牆", "和狂風一樣"] },
+            { left: "他的手臂", answer: "像高大的城牆", options: ["和狂風一樣", "如千年的樹根", "像高大的城牆"] },
+            { left: "他的呼吸", answer: "和狂風一樣", options: ["像高大的城牆", "和狂風一樣", "如千年的樹根"] }
+          ]
+        },
+        {
+          id: "language",
+          icon: "譯",
+          title: "翻譯巨人的語言",
+          kicker: "關卡三｜情境推論",
+          promptTitle: "猜猜巨人想說什麼",
+          promptText: "巨人睜開眼睛，輕輕說著「哈……媽……」。國王猜想他怎麼了？",
+          hint: "聲音聽起來像在找吃的。",
+          type: "quiz",
+          rows: [
+            { question: "巨人說「哈……媽……」，國王猜想他可能是？", answer: "肚子餓了", options: ["肚子餓了", "想寫詩", "要游泳"] }
+          ]
+        },
+        {
+          id: "food",
+          icon: "桶",
+          title: "餵食任務大作戰",
+          kicker: "關卡四｜數字與細節擷取",
+          promptTitle: "準備正確的食物數量",
+          promptText: "國王下令餵食巨人。請根據課文細節準備數量。",
+          hint: "上百個木桶；一口五個；好幾百人一天的食物。",
+          type: "match",
+          rows: [
+            { left: "運來上__個裝滿食物的大木桶", answer: "百", options: ["十", "百", "千"] },
+            { left: "巨人一口吃下__個大木桶的分量", answer: "五", options: ["五", "十", "百"] },
+            { left: "吃光好幾__人一天的食物", answer: "百", options: ["百", "十", "萬"] }
+          ]
+        },
+        {
+          id: "reason",
+          icon: "鑑",
+          title: "怪物鑑定局",
+          kicker: "關卡五｜分析與摘要",
+          promptTitle: "找出小人國居民的三個理由",
+          promptText: "為什麼大家會覺得巨人山像怪物？請選出三個課文線索。",
+          hint: "從身材、語言、食量三個角度想。",
+          type: "chips",
+          groups: [
+            { label: "說服國王的三個理由", answers: ["像山一樣高", "說聽不懂的話", "食量很大"], options: ["像山一樣高", "說聽不懂的話", "食量很大", "會寫日記", "身上有翅膀"] }
+          ]
+        },
+        {
+          id: "pronounce",
+          icon: "音",
+          title: "多音字魔法陣",
+          kicker: "關卡六｜累與倒讀音辨識",
+          promptTitle: "唸出正確咒語",
+          promptText: "分辨多音字「累」和「倒」在不同詞語中的讀音。",
+          hint: "累積讀ㄌㄟˇ；累壞讀ㄌㄟˋ；倒茶讀ㄉㄠˋ；弄倒讀ㄉㄠˇ。",
+          type: "match",
+          rows: [
+            { left: "累積許久的作業", answer: "ㄌㄟˇ", options: ["ㄌㄟˇ", "ㄌㄟˋ"] },
+            { left: "真是累壞了", answer: "ㄌㄟˋ", options: ["ㄌㄟˇ", "ㄌㄟˋ"] },
+            { left: "哥哥倒茶", answer: "ㄉㄠˋ", options: ["ㄉㄠˋ", "ㄉㄠˇ"] },
+            { left: "弄倒杯子", answer: "ㄉㄠˇ", options: ["ㄉㄠˋ", "ㄉㄠˇ"] }
+          ]
+        },
+        {
+          id: "trap",
+          icon: "形",
+          title: "形近字陷阱",
+          kicker: "關卡七｜類累倒到島",
+          promptTitle: "選出正確的字走出迷宮",
+          promptText: "運送食物的路上出現形近字陷阱，請選出正確用字。",
+          hint: "海島的島；人類的類；跌倒的倒。",
+          type: "match",
+          rows: [
+            { left: "那座美麗的海（島／倒／到），是許多野鳥的家。", answer: "島", options: ["島", "倒", "到"] },
+            { left: "大衛是個人（類／累），不是怪物。", answer: "類", options: ["類", "累"] },
+            { left: "妹妹不小心跌（島／倒／到）了。", answer: "倒", options: ["島", "倒", "到"] }
+          ]
+        },
+        {
+          id: "portrait",
+          icon: "寫",
+          title: "小人國人物素描",
+          kicker: "關卡八｜創意造句大師",
+          promptTitle: "完成公主或騎士的文字素描",
+          promptText: "使用「如……」、「像……」、「和……一樣」描寫小人國人物。",
+          hint: "句子中要出現如、像、和……一樣，才像完整人物素描。",
+          type: "writing"
+        }
+      ];
+
+      const state = { index: 0, score: 0, reports: 0, done: new Set() };
+
+      const els = {
+        startBtn: document.querySelector("#startBtn"),
+        restartBtn: document.querySelector("#restartBtn"),
+        gameArea: document.querySelector("#gameArea"),
+        finishPanel: document.querySelector("#finishPanel"),
+        trail: document.querySelector("#trail"),
+        levelKicker: document.querySelector("#levelKicker"),
+        levelTitle: document.querySelector("#levelTitle"),
+        promptTitle: document.querySelector("#promptTitle"),
+        promptText: document.querySelector("#promptText"),
+        work: document.querySelector("#work"),
+        feedback: document.querySelector("#feedback"),
+        hintBtn: document.querySelector("#hintBtn"),
+        checkBtn: document.querySelector("#checkBtn"),
+        nextBtn: document.querySelector("#nextBtn"),
+        scoreText: document.querySelector("#scoreText"),
+        doneText: document.querySelector("#doneText"),
+        reportText: document.querySelector("#reportText"),
+        finishText: document.querySelector("#finishText")
+      };
+
+      els.startBtn.addEventListener("click", () => {
+        document.querySelector(".hero").hidden = true;
+        els.finishPanel.hidden = true;
+        els.gameArea.hidden = false;
+        renderLevel(0);
+      });
+      els.restartBtn.addEventListener("click", resetGame);
+      els.hintBtn.addEventListener("click", () => setFeedback(levels[state.index].hint, ""));
+      els.checkBtn.addEventListener("click", checkAnswer);
+      els.nextBtn.addEventListener("click", nextLevel);
+
+      function renderLevel(index) {
+        state.index = index;
+        const level = levels[index];
+        els.levelKicker.textContent = level.kicker;
+        els.levelTitle.textContent = level.title;
+        els.promptTitle.textContent = level.promptTitle;
+        els.promptText.textContent = level.promptText;
+        els.nextBtn.disabled = true;
+        els.checkBtn.disabled = false;
+        setFeedback("完成任務後，小人國報告會更新。", "");
+        renderTrail();
+        renderScore();
+        els.work.innerHTML = "";
+        if (level.type === "quiz") renderQuiz(level);
+        if (level.type === "match") renderMatch(level);
+        if (level.type === "chips") renderChips(level);
+        if (level.type === "writing") renderWriting();
+      }
+
+      function renderTrail() {
+        els.trail.innerHTML = "";
+        levels.forEach((level, index) => {
+          const button = document.createElement("button");
+          button.className = "stage-tab";
+          if (index === state.index) button.classList.add("is-active");
+          if (state.done.has(level.id)) button.classList.add("is-done");
+          button.type = "button";
+          button.innerHTML = `<span class="badge-icon">${level.icon}</span><span>${level.title}<small>${level.kicker.split("｜")[1]}</small></span><span class="checkmark">${state.done.has(level.id) ? "✓" : ""}</span>`;
+          button.addEventListener("click", () => renderLevel(index));
+          els.trail.appendChild(button);
+        });
+      }
+
+      function renderScore() {
+        els.scoreText.textContent = state.score;
+        els.doneText.textContent = `${state.done.size}/8`;
+        els.reportText.textContent = state.reports;
+      }
+
+      function renderQuiz(level) {
+        const list = document.createElement("div");
+        list.className = "work";
+        level.rows.forEach((row, rowIndex) => {
+          const block = document.createElement("div");
+          block.className = "keyword-group";
+          block.innerHTML = `<strong>${rowIndex + 1}. ${row.question}</strong>`;
+          const grid = document.createElement("div");
+          grid.className = "choice-grid";
+          row.options.forEach((option) => {
+            const button = document.createElement("button");
+            button.className = "choice";
+            button.type = "button";
+            button.textContent = option;
+            button.dataset.row = rowIndex;
+            button.dataset.value = option;
+            button.setAttribute("aria-pressed", "false");
+            button.addEventListener("click", () => selectChoice(button));
+            grid.appendChild(button);
+          });
+          block.appendChild(grid);
+          list.appendChild(block);
+        });
+        els.work.appendChild(list);
+      }
+
+      function selectChoice(button) {
+        els.work.querySelectorAll(`[data-row="${button.dataset.row}"]`).forEach((item) => {
+          item.setAttribute("aria-pressed", "false");
+          item.classList.remove("selected");
+        });
+        button.setAttribute("aria-pressed", "true");
+        button.classList.add("selected");
+      }
+
+      function renderMatch(level) {
+        const list = document.createElement("div");
+        list.className = "match-list";
+        level.rows.forEach((row, index) => {
+          const item = document.createElement("label");
+          item.className = "match-row";
+          item.innerHTML = `<strong>${row.left}</strong>`;
+          item.appendChild(selectFor(row.options, index));
+          list.appendChild(item);
+        });
+        els.work.appendChild(list);
+      }
+
+      function renderChips(level) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "work";
+        level.groups.forEach((group, groupIndex) => {
+          const block = document.createElement("div");
+          block.className = "keyword-group";
+          block.innerHTML = `<strong>${group.label}</strong>`;
+          const chips = document.createElement("div");
+          chips.className = "chip-grid";
+          group.options.forEach((option) => {
+            const chip = document.createElement("button");
+            chip.className = "chip";
+            chip.type = "button";
+            chip.textContent = option;
+            chip.dataset.group = groupIndex;
+            chip.dataset.value = option;
+            chip.setAttribute("aria-pressed", "false");
+            chip.addEventListener("click", () => {
+              chip.classList.toggle("selected");
+              chip.setAttribute("aria-pressed", chip.classList.contains("selected") ? "true" : "false");
+            });
+            chips.appendChild(chip);
+          });
+          block.appendChild(chips);
+          wrapper.appendChild(block);
+        });
+        els.work.appendChild(wrapper);
+      }
+
+      function renderWriting() {
+        const box = document.createElement("div");
+        box.className = "work";
+        box.innerHTML = `
+          <div class="keyword-text">例：騎士的力氣如強大的野熊，寶劍像閃電，跑起來和一陣風一樣。</div>
+          <label class="card" style="padding:12px">
+            <strong>我的人物素描</strong>
+            <textarea id="portraitText" placeholder="請描寫小人國公主或騎士，使用「如」、「像」、「和……一樣」。"></textarea>
+          </label>
+        `;
+        els.work.appendChild(box);
+      }
+
+      function selectFor(options, index) {
+        const select = document.createElement("select");
+        select.dataset.index = index;
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "請選擇";
+        select.appendChild(placeholder);
+        options.forEach((option) => {
+          const item = document.createElement("option");
+          item.value = option;
+          item.textContent = option;
+          select.appendChild(item);
+        });
+        return select;
+      }
+
+      function checkAnswer() {
+        const level = levels[state.index];
+        let correct = false;
+        if (level.type === "quiz") {
+          correct = level.rows.every((row, rowIndex) => {
+            const selected = els.work.querySelector(`[data-row="${rowIndex}"][aria-pressed="true"]`);
+            return selected && selected.dataset.value === row.answer;
+          });
+        }
+        if (level.type === "match") {
+          const selects = [...els.work.querySelectorAll("select")];
+          correct = selects.every((select, index) => select.value === level.rows[index].answer);
+        }
+        if (level.type === "chips") {
+          correct = level.groups.every((group, groupIndex) => {
+            const selected = [...els.work.querySelectorAll(`[data-group="${groupIndex}"].selected`)].map((item) => item.dataset.value).sort();
+            return selected.join("|") === group.answers.slice().sort().join("|");
+          });
+        }
+        if (level.type === "writing") {
+          const text = document.querySelector("#portraitText").value.trim();
+          correct = text.length >= 24 && text.includes("如") && text.includes("像") && text.includes("和") && text.includes("一樣");
+        }
+        if (correct) completeLevel(level);
+        else setFeedback(level.type === "writing" ? "請寫出完整人物素描，並使用「如」、「像」、「和……一樣」。" : "還差一點，再看看提示或重新調整答案。", "try");
+      }
+
+      function completeLevel(level) {
+        if (!state.done.has(level.id)) {
+          state.done.add(level.id);
+          state.score += 10;
+          state.reports += 1;
+        }
+        setFeedback("答對了！小人國報告更新，勇士徽章亮起來了。", "good");
+        els.nextBtn.disabled = false;
+        els.checkBtn.disabled = true;
+        renderTrail();
+        renderScore();
+      }
+
+      function nextLevel() {
+        const next = levels.findIndex((level) => !state.done.has(level.id));
+        if (next === -1) {
+          finishGame();
+          return;
+        }
+        renderLevel(next);
+      }
+
+      function finishGame() {
+        els.gameArea.hidden = true;
+        els.finishPanel.hidden = false;
+        els.finishText.textContent = `你完成了 ${state.done.size} 個語文試煉，取得 ${state.score} 點勇氣，寫下 ${state.reports} 份小人國報告。國王宣布：你就是巨人山調查勇士！`;
+      }
+
+      function resetGame() {
+        state.index = 0;
+        state.score = 0;
+        state.reports = 0;
+        state.done = new Set();
+        document.querySelector(".hero").hidden = false;
+        els.gameArea.hidden = true;
+        els.finishPanel.hidden = true;
+        renderScore();
+      }
+
+      function setFeedback(message, type) {
+        els.feedback.textContent = message;
+        els.feedback.className = `feedback ${type || ""}`.trim();
+      }
+    </script>
+  </body>
+</html>
